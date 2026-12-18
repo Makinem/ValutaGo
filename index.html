@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ValutaGo — Конвертер валют</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge" aria-hidden="true">⇄</span>
+        <span>ValutaGo</span>
+      </a>
+      <div class="rate-pill" role="status" aria-live="polite">
+        <span class="rate-dot"></span>
+        <span id="status">Загрузка курса…</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <p class="eyebrow">Конвертация и курсы</p>
+      <h1>Конвертер валют</h1>
+      <p class="hero-sub">Конвертер валют по актуальному курсу</p>
+    </section>
+
+    <main>
+      <div class="top-grid">
+        <section class="card converter" aria-label="Конвертация">
+          <div class="card-head">
+            <h2>Конвертация</h2>
+            <button id="save" type="button" class="icon-btn" title="Добавить валюту «В» в избранное" aria-label="Добавить валюту «В» в избранное">☆</button>
+          </div>
+
+          <div class="amount-box">
+            <label for="amount">Сумма</label>
+            <div class="amount-row">
+              <input id="amount" type="number" min="0" step="any" value="100" inputmode="decimal">
+              <span id="amount-code" class="amount-code">USD</span>
+            </div>
+          </div>
+
+          <div class="pair">
+            <div class="select-box">
+              <label for="from">Из</label>
+              <select id="from"></select>
+            </div>
+            <button id="swap" type="button" aria-label="Поменять валюты местами">⇄</button>
+            <div class="select-box">
+              <label for="to">В</label>
+              <select id="to"></select>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="result-main">
+              <span class="result-label">Результат</span>
+              <p id="result">Загрузка…</p>
+              <p id="rate"></p>
+            </div>
+            <span id="result-badge" class="result-badge">—</span>
+          </div>
+
+          <div class="actions">
+            <button id="remember" type="button" class="btn-lime">В историю</button>
+            <button id="refresh" type="button" class="btn-outline">Обновить курс</button>
+          </div>
+        </section>
+
+        <section class="card card--dark wide-mobile" aria-label="График курса">
+          <div class="chart-head">
+            <div>
+              <p class="chart-eyebrow">График курса</p>
+              <h2 id="chart-title">USD → KGS</h2>
+            </div>
+            <div class="range-switch" role="group" aria-label="Период графика">
+              <button type="button" data-days="7" aria-pressed="true">7 дней</button>
+              <button type="button" data-days="30" aria-pressed="false">30 дней</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="chart" viewBox="0 0 600 200" role="img" aria-label="График изменения курса">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c6f065" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#c6f065" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="45" x2="600" y2="45" class="grid-line"/>
+              <line x1="0" y1="100" x2="600" y2="100" class="grid-line"/>
+              <line x1="0" y1="155" x2="600" y2="155" class="grid-line"/>
+              <polygon id="area" points="" fill="url(#chartFill)"/>
+              <polyline id="line" points=""/>
+            </svg>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Изменение</span>
+              <strong id="stat-change" class="stat-val stat-pos">—</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Минимум</span>
+              <strong id="stat-min" class="stat-val">—</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Максимум</span>
+              <strong id="stat-max" class="stat-val">—</strong>
+            </div>
+          </div>
+
+          <p id="chart-info" class="chart-caption"></p>
+        </section>
+      </div>
+
+      <div class="mid-grid">
+        <section class="card">
+          <h2>Сравнение валют</h2>
+          <p class="card-desc">Сколько составляет выбранная сумма в других валютах</p>
+          <div class="add-row">
+            <select id="add" aria-label="Валюта для сравнения"></select>
+            <button id="add-btn" type="button" class="btn-soft">+ Добавить</button>
+          </div>
+          <ul id="compare"></ul>
+        </section>
+
+        <section class="card">
+          <h2>Избранные валюты</h2>
+          <p class="card-desc">Всегда в начале списка при выборе валюты</p>
+          <ul id="favorites"></ul>
+        </section>
+      </div>
+
+      <section class="card history-card">
+        <div class="title-row">
+          <div>
+            <h2>История</h2>
+            <p class="card-desc">Сохранённые конвертации на этом устройстве</p>
+          </div>
+          <button id="clear" type="button" class="btn-outline btn-sm">Очистить</button>
+        </div>
+        <ul id="history"></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>ValutaGo</strong>
+      <a href="https://frankfurter.dev" target="_blank" rel="noopener">Курсы валют: Frankfurter ↗</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
